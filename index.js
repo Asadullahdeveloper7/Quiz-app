@@ -62,8 +62,7 @@ let selectedAnswer = null;
 
 function renderQuestions() {
   if (currentQuestion < quiz.length) {
-    document.getElementById("question").innerHTML =
-      quiz[currentQuestion].question;
+    document.getElementById("question").innerHTML = quiz[currentQuestion].question;
 
     let quizOptions = document.getElementById("quizOption");
     quizOptions.innerHTML = "";
@@ -76,22 +75,24 @@ function renderQuestions() {
     document.querySelector(".btn").disabled = true;
     updateProgress();
   } else {
-    document.getElementById("question").innerHTML = " Quiz Completed!";
+    document.getElementById("question").innerHTML = "Quiz Completed!";
     document.getElementById("quizOption").innerHTML = "";
-    document.getElementById("result").innerHTML =
-      "Your Score: " + score + " / " + quiz.length;
-    document.querySelector(".btn").style.display = "none";
+    document.getElementById("result").innerHTML = "Your Score: " + score + " / " + quiz.length;
+    document.querySelector(".btn").style.display = "none"; // Hide Next button
 
     let remarks = document.getElementById("remarks");
     if (score === quiz.length) {
-      remarks.innerHTML = " Excellent! Perfect score!";
+      remarks.innerHTML = "Excellent! Perfect score!";
     } else if (score >= 7) {
-      remarks.innerHTML = " Great job! You did really well.";
+      remarks.innerHTML = "Great job! You did really well.";
     } else if (score >= 4) {
       remarks.innerHTML = "Good effort! Keep practicing.";
     } else {
       remarks.innerHTML = "Needs improvement. Try again!";
     }
+
+    // Show the restart button after quiz completion
+    document.getElementById("restartBtn").style.display = "inline-block";
   }
 }
 
@@ -117,5 +118,11 @@ function updateProgress() {
   let progress = ((currentQuestion + 1) / quiz.length) * 100;
   document.getElementById("progressBar").style.width = progress + "%";
 }
+
+function restartQuiz() {
+  
+  window.location.reload();
+}
+
 
 renderQuestions();
